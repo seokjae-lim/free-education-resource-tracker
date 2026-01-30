@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 2026 무료 AI/Tech 교육 자료 누적 데이터베이스</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #7c3aed 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .filters {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .filter-group label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        select, input[type="text"] {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background: #7c3aed;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #6d28d9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #10b981;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #059669;
+        }
+        
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            font-size: 0.9em;
+            padding: 8px 12px;
+        }
+        
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f0f0f0;
+            border-bottom: 2px solid #ddd;
+            overflow-x: auto;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 4px solid transparent;
+            white-space: nowrap;
+            min-width: 150px;
+        }
+        
+        .tab-btn.active {
+            background: #f8f9fa;
+            color: #7c3aed;
+            border-bottom-color: #7c3aed;
+        }
+        
+        .tab-btn:hover {
+            background: #f8f9fa;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .resource-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-color: #7c3aed;
+        }
+        
+        .urgent-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ef4444;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 700;
+        }
+        
+        .ongoing-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #10b981;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 700;
+        }
+        
+        .resource-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            margin-top: 40px;
+            font-size: 1.2em;
+        }
+        
+        .resource-card a {
+            color: #7c3aed;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .resource-card a:hover {
+            text-decoration: underline;
+        }
+        
+        .meta {
+            display: flex;
+            gap: 10px;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            color: #555;
+        }
+        
+        .tag.category {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        
+        .tag.difficulty {
+            background: #fef08a;
+            color: #92400e;
+        }
+        
+        .tag.cert {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .desc {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.5;
+            margin: 12px 0;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 0.9em;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .info-value {
+            color: #333;
+        }
+        
+        .recommended {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+        
+        .recommended strong {
+            color: #7c3aed;
+        }
+        
+        .deadline {
+            color: #ef4444;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .add-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            grid-column: 1 / -1;
+            min-height: 80px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        
+        .stat-card h4 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+        
+        .footer {
+            background: #f0f0f0;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+        
+        .search-results {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 2026 AI/Tech 무료 교육 자료 모니터링</h1>
+            <p>누적 데이터베이스 | AICPA 준비 | 데이터분석 | 감사 | VC 투자분석 | 기술사업화</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">마지막 업데이트: <span id="lastUpdate">2026-01-30</span></p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <h4>🔥 긴급 자료</h4>
+                <div class="number" id="urgentCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>⭐ 상시 무료</h4>
+                <div class="number" id="ongoingCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>🌐 클라우드 크레딧</h4>
+                <div class="number" id="creditCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>💾 총 자료 수</h4>
+                <div class="number" id="totalCount">0</div>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label>🔍 검색:</label>
+                <input type="text" id="searchInput" placeholder="자료명, 출처 검색...">
+            </div>
+            <div class="filter-group">
+                <label>📚 카테고리:</label>
+                <select id="categoryFilter">
+                    <option value="">모두 보기</option>
+                    <option value="AI">AI 기초</option>
+                    <option value="ML">머신러닝</option>
+                    <option value="Data">데이터분석</option>
+                    <option value="Python">Python</option>
+                    <option value="Cloud">클라우드</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>난이도:</label>
+                <select id="difficultyFilter">
+                    <option value="">모두 보기</option>
+                    <option value="Beginner">입문</option>
+                    <option value="Intermediate">중급</option>
+                    <option value="Advanced">고급</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>인증서:</label>
+                <select id="certFilter">
+                    <option value="">모두 보기</option>
+                    <option value="yes">인증서 제공</option>
+                    <option value="no">인증서 없음</option>
+                </select>
+            </div>
+            <button class="btn btn-secondary" onclick="exportData()">📥 CSV 내보내기</button>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('urgent')">🔥 긴급도 높음</button>
+            <button class="tab-btn" onclick="switchTab('ongoing')">⭐ 상시 무료</button>
+            <button class="tab-btn" onclick="switchTab('cloud')">☁️ 클라우드 크레딧</button>
+            <button class="tab-btn" onclick="switchTab('add')">➕ 자료 추가</button>
+        </div>
+        
+        <div class="tab-content active" id="urgent">
+            <div class="resources-grid" id="urgentGrid"></div>
+        </div>
+        
+        <div class="tab-content" id="ongoing">
+            <div class="resources-grid" id="ongoingGrid"></div>
+        </div>
+        
+        <div class="tab-content" id="cloud">
+            <div class="resources-grid" id="cloudGrid"></div>
+        </div>
+        
+        <div class="tab-content" id="add">
+            <div class="add-form">
+                <h3 style="color: #1e3a8a; margin-bottom: 15px;">🆕 새로운 교육 자료 추가</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>자료명</label>
+                        <input type="text" id="newName" placeholder="예: AI Essentials">
+                    </div>
+                    <div class="form-group">
+                        <label>출처</label>
+                        <input type="text" id="newSource" placeholder="예: FreeAcademy.ai">
+                    </div>
+                    <div class="form-group">
+                        <label>링크</label>
+                        <input type="url" id="newLink" placeholder="https://...">
+                    </div>
+                    <div class="form-group">
+                        <label>카테고리</label>
+                        <input type="text" id="newCategory" placeholder="AI, ML, Data 등">
+                    </div>
+                    <div class="form-group">
+                        <label>난이도</label>
+                        <select id="newDifficulty">
+                            <option>Beginner</option>
+                            <option>Intermediate</option>
+                            <option>Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>소요 시간</label>
+                        <input type="text" id="newDuration" placeholder="예: 4-6 hours">
+                    </div>
+                    <div class="form-group">
+                        <label>인증서 유무</label>
+                        <select id="newCert">
+                            <option value="Yes">Yes - Free</option>
+                            <option value="Yes">Yes - Paid</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>우선도</label>
+                        <select id="newStatus">
+                            <option value="urgent">긴급 (기한 제한)</option>
+                            <option value="ongoing">상시 무료</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>설명</label>
+                        <textarea id="newDesc" placeholder="자료에 대한 설명을 작성하세요..."></textarea>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>추천 직무</label>
+                        <input type="text" id="newRecommended" placeholder="Data Analyst, Auditor, VC Analyst 등">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="addResource()">✅ 자료 추가하기</button>
+                <div class="search-results" id="addStatus"></div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            💡 모든 자료는 공식 출처이며, 100% 무료 또는 무료 크레딧을 제공합니다 | 
+            마지막 업데이트: 2026-01-30 KST | 
+            이 데이터베이스는 계속 업데이트됩니다
+        </div>
+    </div>
+
+    <script>
+        // 초기 데이터
+        let resources = {
+            urgent: [
+                {
+                    name: "Code in Place - Stanford CS106A Python",
+                    source: "Stanford University",
+                    link: "https://codeinplace.stanford.edu",
+                    category: "Programming",
+                    difficulty: "Beginner",
+                    duration: "6 weeks (7+ hrs/week)",
+                    certificate: "Yes",
+                    description: "Free Python course from Stanford's flagship CS106A. Learn programming fundamentals.",
+                    recommended: "Data Analyst, Tech Entrepreneur",
+                    deadline: "April 2026 enrollment"
+                },
+                {
+                    name: "Google Cloud $300 Free Credits",
+                    source: "Google Cloud",
+                    link: "https://cloud.google.com/free",
+                    category: "Cloud",
+                    difficulty: "All Levels",
+                    duration: "90 days",
+                    certificate: "Badges",
+                    description: "New customer credits + 20+ always-free products (BigQuery, AI APIs, Compute Engine)",
+                    recommended: "Data Analyst, Tech Entrepreneur, VC Analyst",
+                    deadline: "New customer only"
+                }
+            ],
+            ongoing: [
+                {
+                    name: "AI Essentials Certificate",
+                    source: "FreeAcademy.ai",
+                    link: "https://freeacademy.ai/blog/free-ai-certifications-2026",
+                    category: "AI",
+                    difficulty: "Beginner",
+                    duration: "4-6 hours",
+                    certificate: "Yes",
+                    description: "Comprehensive AI fundamentals covering ML, deep learning, ethics, and practical applications",
+                    recommended: "All Roles, AICPA, VC Analyst",
+                    deadline: "None - Always available"
+                },
+                {
+                    name: "Elements of AI",
+                    source: "University of Helsinki",
+                    link: "https://www.elementsofai.com",
+                    category: "AI",
+                    difficulty: "Beginner",
+                    duration: "30 hours",
+                    certificate: "Yes",
+                    description: "University-backed AI course with 1M+ completions. ML basics, neural networks, real-world applications.",
+                    recommended: "Data Analyst, Auditor, Consultant",
+                    deadline: "None"
+                },
+                {
+                    name: "Machine Learning Fundamentals",
+                    source: "FreeAcademy.ai",
+                    link: "https://freeacademy.ai",
+                    category: "ML",
+                    difficulty: "Intermediate",
+                    duration: "10-15 hours",
+                    certificate: "Yes",
+                    description: "Hands-on ML with Python: supervised/unsupervised learning, scikit-learn, real datasets",
+                    recommended: "Data Analyst, Tech Entrepreneur",
+                    deadline: "None"
+                },
+                {
+                    name: "Google AI Essentials (Coursera)",
+                    source: "Google/Coursera",
+                    link: "https://www.coursera.org",
+                    category: "AI",
+                    difficulty: "Beginner",
+                    duration: "8 hours",
+                    certificate: "Yes ($49)",
+                    description: "Google experts cover AI concepts, ML fundamentals, responsible AI development",
+                    recommended: "All Roles, VC Analyst",
+                    deadline: "None"
+                },
+                {
+                    name: "Microsoft AI Fundamentals (AI-900)",
+                    source: "Microsoft Learn",
+                    link: "https://learn.microsoft.com",
+                    category: "Cloud",
+                    difficulty: "Beginner",
+                    duration: "10-15 hours",
+                    certificate: "Yes ($165 exam)",
+                    description: "Azure AI services: computer vision, NLP, conversational AI. Prepares for AI-900 exam",
+                    recommended: "Data Analyst, Cloud Professional",
+                    deadline: "None"
+                },
+                {
+                    name: "ChatGPT Power User Certificate",
+                    source: "FreeAcademy.ai",
+                    link: "https://freeacademy.ai/blog/free-ai-certifications-2026",
+                    category: "AI",
+                    difficulty: "Beginner",
+                    duration: "3-5 hours",
+                    certificate: "Yes",
+                    description: "Master ChatGPT features, prompting techniques, professional applications, productivity workflows",
+                    recommended: "All Roles, Consultant, Auditor",
+                    deadline: "None"
+                }
+            ],
+            cloud: [
+                {
+                    name: "Google Cloud Free Trial",
+                    source: "Google Cloud",
+                    link: "https://cloud.google.com/free",
+                    credits: "$300 for 90 days",
+                    description: "New customers get $300 + 20+ always-free products (BigQuery, AI APIs, Compute Engine, etc.)",
+                    best_for: "Data Analysis, ML experiments, AI development"
+                },
+                {
+                    name: "Azure Free Trial",
+                    source: "Microsoft",
+                    link: "https://azure.microsoft.com",
+                    credits: "$200 for 30 days",
+                    description: "Access to all Azure services including AI, ML, data analytics",
+                    best_for: "Azure ecosystem, enterprise solutions"
+                },
+                {
+                    name: "Google Startup Credits",
+                    source: "Google Cloud for Startups",
+                    link: "https://cloud.google.com/startup",
+                    credits: "$2,000 - $350,000 (AI startups)",
+                    description: "For eligible startups + AI model credits (Anthropic Claude, Fireworks AI)",
+                    best_for: "Tech entrepreneurs, AI companies"
+                }
+            ]
+        };
+
+        // 로컬스토리지에서 데이터 로드
+        function loadData() {
+            const saved = localStorage.getItem('educationResources');
+            if (saved) {
+                resources = JSON.parse(saved);
+            }
+            renderAll();
+            updateStats();
+        }
+
+        // 로컬스토리지에 데이터 저장
+        function saveData() {
+            localStorage.setItem('educationResources', JSON.stringify(resources));
+        }
+
+        // 렌더링
+        function renderAll() {
+            renderResources('urgent', 'urgentGrid');
+            renderResources('ongoing', 'ongoingGrid');
+            renderCloud();
+        }
+
+        function renderResources(type, gridId) {
+            const grid = document.getElementById(gridId);
+            const items = resources[type];
+            
+            grid.innerHTML = items.map((item, idx) => `
+                <div class="resource-card">
+                    <div class="${type === 'urgent' ? 'urgent-badge' : 'ongoing-badge'}">
+                        ${type === 'urgent' ? '🔥 기한 제한' : '✅ 상시'}
+                    </div>
+                    <h3>${item.name}</h3>
+                    <a href="${item.link}" target="_blank">🔗 방문하기</a>
+                    <div class="meta">
+                        <span class="tag category">${item.category}</span>
+                        <span class="tag difficulty">${item.difficulty}</span>
+                        <span class="tag cert">${item.certificate}</span>
+                    </div>
+                    <div class="desc">${item.description}</div>
+                    <div class="info-row">
+                        <span class="info-label">📚 출처:</span>
+                        <span class="info-value">${item.source}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">⏱️ 소요시간:</span>
+                        <span class="info-value">${item.duration}</span>
+                    </div>
+                    <div class="recommended">
+                        <strong>👥 추천:</strong> ${item.recommended}
+                    </div>
+                    ${item.deadline ? `<div class="deadline">⏰ ${item.deadline}</div>` : ''}
+                    <button class="btn btn-danger" onclick="deleteResource('${type}', ${idx})">🗑️ 삭제</button>
+                </div>
+            `).join('');
+        }
+
+        function renderCloud() {
+            const grid = document.getElementById('cloudGrid');
+            grid.innerHTML = resources.cloud.map((item, idx) => `
+                <div class="resource-card">
+                    <h3>${item.name}</h3>
+                    <a href="${item.link}" target="_blank">🔗 방문하기</a>
+                    <div class="info-row">
+                        <span class="info-label">💰 크레딧:</span>
+                        <span class="info-value" style="color: #10b981; font-weight: 700;">${item.credits}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">🏢 제공:</span>
+                        <span class="info-value">${item.source}</span>
+                    </div>
+                    <div class="desc">${item.description}</div>
+                    <div class="recommended">
+                        <strong>💡 최적 활용:</strong> ${item.best_for}
+                    </div>
+                    <button class="btn btn-danger" onclick="deleteResource('cloud', ${idx})">🗑️ 삭제</button>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('urgentCount').textContent = resources.urgent.length;
+            document.getElementById('ongoingCount').textContent = resources.ongoing.length;
+            document.getElementById('creditCount').textContent = resources.cloud.length;
+            document.getElementById('totalCount').textContent = 
+                resources.urgent.length + resources.ongoing.length + resources.cloud.length;
+        }
+
+        function switchTab(tab) {
+            // 탭 버튼 업데이트
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // 탭 콘텐츠 업데이트
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tab).classList.add('active');
+        }
+
+        function addResource() {
+            const name = document.getElementById('newName').value;
+            const source = document.getElementById('newSource').value;
+            const link = document.getElementById('newLink').value;
+            const category = document.getElementById('newCategory').value;
+            const difficulty = document.getElementById('newDifficulty').value;
+            const duration = document.getElementById('newDuration').value;
+            const certificate = document.getElementById('newCert').value;
+            const status = document.getElementById('newStatus').value;
+            const description = document.getElementById('newDesc').value;
+            const recommended = document.getElementById('newRecommended').value;
+
+            if (!name || !source || !link || !description) {
+                document.getElementById('addStatus').innerHTML = '❌ 필수 항목을 모두 입력해주세요';
+                return;
+            }
+
+            const newResource = {
+                name, source, link, category, difficulty, duration, certificate,
+                description, recommended: recommended || 'General Users',
+                deadline: status === 'urgent' ? 'Limited Time' : 'None'
+            };
+
+            resources[status].push(newResource);
+            saveData();
+            renderAll();
+            updateStats();
+
+            // 입력 필드 초기화
+            document.querySelectorAll('.add-form input, .add-form textarea, .add-form select').forEach(el => {
+                el.value = '';
+            });
+
+            document.getElementById('addStatus').innerHTML = '✅ 자료가 추가되었습니다!';
+            setTimeout(() => {
+                document.getElementById('addStatus').innerHTML = '';
+            }, 2000);
+        }
+
+        function deleteResource(type, idx) {
+            if (confirm('정말 삭제하시겠습니까?')) {
+                resources[type].splice(idx, 1);
+                saveData();
+                renderAll();
+                updateStats();
+            }
+        }
+
+        function exportData() {
+            let csv = '자료명,출처,링크,카테고리,난이도,소요시간,인증서,설명,추천,상태\n';
+            
+            resources.urgent.forEach(item => {
+                csv += `"${item.name}","${item.source}","${item.link}","${item.category}","${item.difficulty}","${item.duration}","${item.certificate}","${item.description}","${item.recommended}","긴급"\n`;
+            });
+            
+            resources.ongoing.forEach(item => {
+                csv += `"${item.name}","${item.source}","${item.link}","${item.category}","${item.difficulty}","${item.duration}","${item.certificate}","${item.description}","${item.recommended}","상시"\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `education_resources_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+        }
+
+        // 페이지 로드 시
+        window.addEventListener('load', loadData);
+    </script>
+</body>
+</html>
